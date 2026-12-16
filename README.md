@@ -1,0 +1,2 @@
+### Winter Arc Workouts
+... started as a silly surprise for a friend, and ended as a functional website for workout planning. In only a few days, with the help of coding agents, I created a site that encourages getting active through attention-capturing color schemes, easy use, and features that make the choices easy. While the built-in workouts may be geared toward soccer players (I used my own expertise there), anyone can add custom workouts and tailor their week. Check it out at winterarcworkouts.netlify.app, and lookout for a re-design this spring.
