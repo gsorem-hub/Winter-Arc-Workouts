@@ -1,0 +1,924 @@
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.account-form input.invalid {
+    border: 3px solid #ef4444;
+    background-color: #fff1f2;
+}
+
+.account-error {
+    margin: 2px 0;
+    color: #fecaca;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.account-notice {
+    margin: 2px 0;
+    color: #bbf7d0;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.account-note {
+    margin: 4px 0 0;
+    color: #dbeafe;
+    font-size: 0.8rem;
+    text-align: center;
+    line-height: 1.4;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #101827;
+    background-image: url("Snowfall.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.account-bar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 20;
+}
+
+#account-actions,
+.signed-in-actions,
+.welcome-message {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.account-button {
+    border: none;
+    border-radius: 4px;
+    background-color: #d60000;
+    color: white;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.account-secondary-button {
+    background-color: #1e40af;
+}
+
+.account-secondary-button:hover {
+    background-color: #1d4ed8;
+}
+
+.welcome-message {
+    min-height: 38px;
+    align-items: center;
+    border-radius: 4px;
+    background-color: #2563eb;
+    color: white;
+    padding: 8px 14px;
+    font-weight: 700;
+}
+
+.app {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 24px;
+    text-align: center;
+}
+
+.home-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.primary-home-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.my-week-button {
+    min-width: 180px;
+    min-height: 54px;
+    border: none;
+    border-radius: 4px;
+    background-color: #22c55e;
+    color: #000;
+    padding: 16px 28px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+#page-title,
+#workout-title {
+    margin: 0;
+    color: white;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+}
+
+#page-title {
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+}
+
+#workout-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.start-button,
+.random-button,
+.new-button,
+.filter-button {
+    border: none;
+    border-radius: 4px;
+    background-color: #d60000;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.start-button,
+.random-button,
+.new-button {
+    min-width: 180px;
+    padding: 16px 28px;
+    font-size: 1.35rem;
+}
+
+.filter-buttons,
+.type-buttons,
+.intensity-buttons,
+.location-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.filter-button {
+    width: 150px;
+    min-height: 54px;
+    padding: 12px 18px;
+    font-size: 1.05rem;
+}
+
+.back-button {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    background-color: #d60000;
+    color: white;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    z-index: 35;
+}
+
+.new-workout-form,
+.account-form {
+    width: min(560px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px;
+    border-radius: 12px;
+    background-color: #2563eb;
+    color: white;
+    text-align: left;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+.new-workout-form h2,
+.account-form h2 {
+    margin: 0 0 8px;
+    text-align: center;
+}
+
+.new-workout-form label,
+.account-form label {
+    font-weight: 700;
+}
+
+.new-workout-form input,
+.new-workout-form textarea,
+.new-workout-form select,
+.account-form input {
+    width: 100%;
+    border: none;
+    border-radius: 4px;
+    padding: 12px;
+    font: inherit;
+}
+
+.new-workout-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.new-workout-form .filter-button,
+.account-form .filter-button {
+    align-self: center;
+    margin-top: 8px;
+}
+
+.account-form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.random-workout-box {
+    width: min(520px, calc(100vw - 48px));
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: #ef4444;
+    color: white;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 700;
+    text-align: center;
+    padding: 32px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    border: none;
+    cursor: default;
+}
+
+.random-workout-box:not(:disabled) {
+    cursor: pointer;
+}
+
+.workout-page {
+    width: min(900px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.workout-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-height: 410px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.workout-card {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: white;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 700;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.workout-detail {
+    width: min(760px, 100%);
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: clamp(24px, 5vw, 48px);
+    border-radius: 12px;
+    background-color: #2563eb;
+    color: white;
+    text-align: left;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+.workout-info {
+    margin-bottom: 20px;
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.workout-description {
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.65;
+}
+
+.start-button:hover,
+.random-button:hover,
+.new-button:hover,
+.filter-button:hover,
+.back-button:hover,
+.account-button:hover {
+    background-color: #b90000;
+}
+
+.start-button:focus-visible,
+.random-button:focus-visible,
+.new-button:focus-visible,
+.filter-button:focus-visible,
+.back-button:focus-visible,
+.account-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+.calendar-page {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-rows: repeat(3, minmax(360px, 1fr));
+    gap: 0;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+}
+
+.calendar-row {
+    min-height: 360px;
+    display: grid;
+    grid-template-rows: 90px 1fr;
+    border-bottom: 3px solid #22c55e;
+}
+
+.calendar-row:last-child {
+    border-bottom: none;
+}
+
+.calendar-header,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.calendar-row:last-child .calendar-header,
+.calendar-row:last-child .calendar-days {
+    grid-template-columns: 1fr;
+}
+
+.calendar-header {
+    border-bottom: 3px solid #22c55e;
+}
+
+.calendar-header div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 3px solid #22c55e;
+    font-size: clamp(1.1rem, 2vw, 1.75rem);
+    font-weight: 700;
+}
+
+.calendar-header div:last-child,
+.calendar-day:last-child {
+    border-right: none;
+}
+
+.calendar-day {
+    position: relative;
+    border-right: 3px solid #22c55e;
+}
+
+.calendar-add {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background-color: #22c55e;
+    color: #000;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.calendar-workout-list {
+    position: absolute;
+    top: 82px;
+    left: 12px;
+    right: 12px;
+    bottom: 48px;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-day-trash {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background-color: rgba(214, 0, 0, 0.9);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.calendar-day-trash:hover {
+    background-color: #b90000;
+}
+
+.calendar-week-trash {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 12;
+    width: 52px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background-color: #d60000;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.calendar-week-trash:hover {
+    background-color: #b90000;
+}
+
+.calendar-day-trash:focus-visible,
+.calendar-week-trash:focus-visible,
+.modal-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.modal-card {
+    width: min(460px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    border-radius: 10px;
+    background: rgba(12, 18, 28, 0.98);
+    color: white;
+    text-align: center;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.confirm-card {
+    border: 3px solid #ef4444;
+}
+
+.transfer-card {
+    border: 3px solid #22c55e;
+    text-align: left;
+}
+
+.modal-card h2 {
+    margin: 0;
+    text-align: center;
+}
+
+.confirm-message,
+.transfer-description {
+    margin: 0;
+    line-height: 1.5;
+    color: #e2e8f0;
+}
+
+.transfer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.transfer-section label {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.transfer-section textarea,
+.transfer-section input[type="file"] {
+    width: 100%;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 10px;
+    background: #1e293b;
+    color: white;
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.transfer-status {
+    margin: 0;
+    font-size: 0.9rem;
+    text-align: center;
+    color: #bbf7d0;
+}
+
+.transfer-status.error {
+    color: #fecaca;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.modal-button {
+    min-width: 110px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: white;
+    cursor: pointer;
+}
+
+.modal-cancel-button {
+    background-color: #475569;
+}
+
+.modal-cancel-button:hover {
+    background-color: #334155;
+}
+
+.modal-delete-button {
+    background-color: #d60000;
+}
+
+.modal-delete-button:hover {
+    background-color: #b90000;
+}
+
+.modal-primary-button {
+    background-color: #2563eb;
+}
+
+.modal-primary-button:hover {
+    background-color: #1d4ed8;
+}
+
+.calendar-workout {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: clamp(0.75rem, 1.2vw, 1rem);
+    font-weight: 700;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    scroll-snap-align: start;
+}
+
+.search-window {
+    position: fixed;
+    z-index: 30;
+    width: min(66vw, 820px);
+    height: min(66vh, 620px);
+    min-width: 320px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    overflow-y: auto;
+    border: 3px solid #22c55e;
+    border-radius: 8px;
+    background: rgba(12, 18, 28, 0.96);
+    color: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    padding: 24px;
+}
+
+.search-window h2 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+.search-window-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-window-content .filter-buttons,
+.search-window-content .type-buttons,
+.search-window-content .intensity-buttons,
+.search-window-content .location-buttons {
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.search-window-content .workout-page,
+.search-window-content .workout-detail {
+    width: 100%;
+}
+
+.search-window-content .workout-grid {
+    max-height: 420px;
+}
+
+@media (max-width: 700px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .filter-buttons,
+    .type-buttons,
+    .intensity-buttons,
+    .location-buttons {
+        flex-wrap: wrap;
+        width: min(316px, 100%);
+    }
+}
+
+@media (max-width: 640px) {
+    .account-bar {
+        position: static;
+        width: 100%;
+        padding: 12px 16px 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    #account-actions,
+    .signed-in-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .account-button {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+
+    .welcome-message {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+
+    .app {
+        min-height: calc(100dvh - 56px);
+        padding: 20px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+        gap: 20px;
+    }
+
+    .home-buttons,
+    .filter-buttons,
+    .type-buttons,
+    .intensity-buttons,
+    .location-buttons {
+        flex-direction: column;
+        width: min(280px, 100%);
+        gap: 12px;
+    }
+
+    .primary-home-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .start-button,
+    .random-button,
+    .new-button,
+    .my-week-button,
+    .filter-button {
+        width: 100%;
+        min-width: 0;
+        padding: 14px 20px;
+        font-size: 1.15rem;
+    }
+
+    .workout-grid {
+        grid-template-columns: 1fr;
+        max-height: 58dvh;
+        gap: 12px;
+    }
+
+    .workout-card {
+        min-height: 72px;
+        padding: 16px;
+        font-size: 1.15rem;
+    }
+
+    .workout-detail {
+        padding: 20px;
+        max-height: 72dvh;
+    }
+
+    .new-workout-form,
+    .account-form {
+        padding: 20px;
+        max-height: 74dvh;
+        overflow-y: auto;
+        gap: 10px;
+    }
+
+    .new-workout-form input,
+    .new-workout-form textarea,
+    .new-workout-form select,
+    .account-form input,
+    .transfer-section textarea {
+        font-size: 16px;
+    }
+
+    .random-workout-box {
+        width: 100%;
+        min-height: 180px;
+        padding: 24px;
+    }
+
+    .modal-card {
+        max-height: 85dvh;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .calendar-page {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 16px calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .calendar-row {
+        min-height: auto;
+        display: block;
+        border-bottom: none;
+    }
+
+    .calendar-header {
+        display: none;
+    }
+
+    .calendar-days,
+    .calendar-row:last-child .calendar-days {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .calendar-day {
+        min-height: 180px;
+        border: 2px solid #22c55e;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.72);
+        padding: 14px 12px 52px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .calendar-day:last-child {
+        border-right: 2px solid #22c55e;
+    }
+
+    .calendar-day::before {
+        content: attr(data-day);
+        display: block;
+        text-align: left;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: white;
+        padding-right: 54px;
+        line-height: 40px;
+    }
+
+    .calendar-add {
+        top: 12px;
+        right: 12px;
+        left: auto;
+        transform: none;
+        width: 42px;
+        height: 42px;
+        font-size: 1.65rem;
+    }
+
+    .calendar-workout-list {
+        position: static;
+        max-height: 180px;
+        gap: 8px;
+        scroll-snap-type: none;
+    }
+
+    .calendar-workout {
+        flex: 0 0 auto;
+        min-height: 52px;
+        font-size: 0.95rem;
+        padding: 12px;
+    }
+
+    .calendar-day-trash {
+        right: 12px;
+        bottom: 10px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .search-window {
+        left: 0 !important;
+        right: 0;
+        top: auto !important;
+        bottom: 0;
+        width: 100%;
+        height: auto;
+        max-height: 78dvh;
+        min-width: 0;
+        min-height: 260px;
+        justify-content: flex-start;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        border-radius: 16px 16px 0 0;
+        padding: 20px 16px calc(84px + env(safe-area-inset-bottom, 0px));
+        gap: 16px;
+    }
+
+    .search-window-content .workout-grid {
+        max-height: 42dvh;
+    }
+
+    .back-button {
+        left: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .calendar-week-trash {
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+}

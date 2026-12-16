@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Winter Arc Workouts</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="account-bar">
+        <div id="account-actions">
+            <button id="sign-up-button" class="account-button">Sign Up</button>
+            <button id="sign-in-button" class="account-button">Sign In</button>
+        </div>
+        <div id="signed-in-actions" class="signed-in-actions" hidden>
+            <div id="welcome-message" class="welcome-message" hidden></div>
+            <button id="export-account-button" class="account-button account-secondary-button" type="button">Export</button>
+            <button id="sign-out-button" class="account-button" type="button">Sign Out</button>
+        </div>
+    </header>
+
+    <main class="app">
+        <h1 id="page-title">Winter Arc Workouts</h1>
+
+        <div id="home-buttons" class="home-buttons">
+            <div class="primary-home-buttons">
+                <button id="start-button" class="start-button">Search</button>
+                <button id="random-button" class="random-button">Random</button>
+                <button id="new-button" class="new-button">New</button>
+            </div>
+            <button id="my-week-button" class="my-week-button">My Week</button>
+        </div>
+
+        <div id="filter-buttons" class="filter-buttons" aria-label="Workout filters" hidden>
+            <button id="type-button" class="filter-button">Type</button>
+            <button id="intensity-button" class="filter-button">Intensity</button>
+            <button id="location-button" class="filter-button">Location</button>
+            <button id="custom-button" class="filter-button">Custom</button>
+        </div>
+
+        <div id="type-buttons" class="type-buttons" aria-label="Workout types" hidden>
+            <button id="cardio-button" class="filter-button">Cardio</button>
+            <button id="plyo-button" class="filter-button">Plyo</button>
+            <button id="strength-button" class="filter-button">Strength</button>
+            <button id="recovery-button" class="filter-button">Recovery</button>
+        </div>
+
+        <div id="intensity-buttons" class="intensity-buttons" aria-label="Intensity filters" hidden>
+            <button id="low-button" class="filter-button">Low</button>
+            <button id="medium-button" class="filter-button">Medium</button>
+            <button id="high-button" class="filter-button">High</button>
+        </div>
+
+        <div id="location-buttons" class="location-buttons" aria-label="Location filters" hidden>
+            <button id="muir-field-button" class="filter-button">Muir Field</button>
+            <button id="gym-button" class="filter-button">Gym</button>
+            <button id="track-button" class="filter-button">Track</button>
+            <button id="location-flexible-button" class="filter-button">Location Flexible</button>
+        </div>
+
+        <section id="workout-page" class="workout-page" aria-label="Workout selections" hidden>
+            <h2 id="workout-title"></h2>
+            <div id="workout-grid" class="workout-grid"></div>
+        </section>
+
+        <section id="workout-detail" class="workout-detail" aria-label="Workout details" hidden>
+            <div id="workout-info" class="workout-info"></div>
+            <p id="workout-description" class="workout-description"></p>
+        </section>
+
+        <button id="random-workout-box" class="random-workout-box" aria-live="polite" hidden></button>
+
+        <form id="new-workout-form" class="new-workout-form" hidden>
+            <h2>Create Workout</h2>
+
+            <label for="workout-name">Workout Name</label>
+            <input id="workout-name" name="workoutName" type="text" required>
+
+            <label for="workout-description-input">Description</label>
+            <textarea id="workout-description-input" name="description" required></textarea>
+
+            <label for="workout-location">Location</label>
+            <select id="workout-location" name="location" required>
+                <option value="Muir Field">Muir Field</option>
+                <option value="Gym">Gym</option>
+                <option value="Track">Track</option>
+                <option value="Location Flexible">Location Flexible</option>
+            </select>
+
+            <label for="workout-intensity">Intensity</label>
+            <select id="workout-intensity" name="intensity" required></select>
+
+            <label for="workout-duration">Duration</label>
+            <select id="workout-duration" name="duration" required></select>
+
+            <button id="add-workout-button" class="filter-button" type="submit">Add Workout</button>
+        </form>
+
+        <form id="sign-up-form" class="account-form" hidden>
+            <h2>Sign Up</h2>
+            <label for="sign-up-username">Username</label>
+            <input id="sign-up-username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+            <label for="sign-up-password">Password</label>
+            <input id="sign-up-password" type="password" autocomplete="new-password" required>
+            <p id="sign-up-error" class="account-error" role="alert" hidden></p>
+            <button class="filter-button" type="submit">Create Account</button>
+            <p class="account-note">Accounts are saved locally on this device. Use Export after signing in to transfer your account to another device.</p>
+        </form>
+
+        <form id="sign-in-form" class="account-form" novalidate hidden>
+            <h2>Sign In</h2>
+            <label for="sign-in-username">Username</label>
+            <input id="sign-in-username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+            <label for="sign-in-password">Password</label>
+            <input id="sign-in-password" type="password" autocomplete="current-password" required>
+            <p id="sign-in-error" class="account-error" role="alert" hidden>Wrong username or password</p>
+            <p id="sign-in-notice" class="account-notice" role="status" hidden></p>
+            <div class="account-form-actions">
+                <button class="filter-button" type="submit">Sign In</button>
+                <button id="open-import-button" class="filter-button account-secondary-button" type="button">Import Account</button>
+            </div>
+            <p class="account-note">Accounts are saved locally on this device. Import an exported account file or JSON to sign in from another device.</p>
+        </form>
+
+        <section id="calendar-page" class="calendar-page" aria-label="My Week calendar" hidden>
+            <div class="calendar-row">
+                <div class="calendar-header">
+                    <div>Monday</div>
+                    <div>Tuesday</div>
+                    <div>Wednesday</div>
+                </div>
+                <div class="calendar-days">
+                    <div class="calendar-day" data-day="Monday">
+                        <button class="calendar-add" aria-label="Add Monday workout">+</button>
+                        <button class="calendar-day-trash" type="button" aria-label="Delete Monday workouts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                    </div>
+                    <div class="calendar-day" data-day="Tuesday">
+                        <button class="calendar-add" aria-label="Add Tuesday workout">+</button>
+                        <button class="calendar-day-trash" type="button" aria-label="Delete Tuesday workouts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                    </div>
+                    <div class="calendar-day" data-day="Wednesday">
+                        <button class="calendar-add" aria-label="Add Wednesday workout">+</button>
+                        <button class="calendar-day-trash" type="button" aria-label="Delete Wednesday workouts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calendar-row">
+                <div class="calendar-header">
+                    <div>Thursday</div>
+                    <div>Friday</div>
+                    <div>Saturday</div>
+                </div>
+                <div class="calendar-days">
+                    <div class="calendar-day" data-day="Thursday">
+                        <button class="calendar-add" aria-label="Add Thursday workout">+</button>
+                        <button class="calendar-day-trash" type="button" aria-label="Delete Thursday workouts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                    </div>
+                    <div class="calendar-day" data-day="Friday">
+                        <button class="calendar-add" aria-label="Add Friday workout">+</button>
+                        <button class="calendar-day-trash" type="button" aria-label="Delete Friday workouts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                    </div>
+                    <div class="calendar-day" data-day="Saturday">
+                        <button class="calendar-add" aria-label="Add Saturday workout">+</button>
+                        <button class="calendar-day-trash" type="button" aria-label="Delete Saturday workouts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calendar-row">
+                <div class="calendar-header">
+                    <div>Sunday</div>
+                </div>
+                <div class="calendar-days">
+                    <div class="calendar-day" data-day="Sunday">
+                        <button class="calendar-add" aria-label="Add Sunday workout">+</button>
+                        <button class="calendar-day-trash" type="button" aria-label="Delete Sunday workouts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="clear-week-button" class="calendar-week-trash" type="button" aria-label="Restart weekly plan"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+        </section>
+
+        <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+            <div class="modal-card confirm-card">
+                <h2 id="confirm-title">Are you sure?</h2>
+                <p id="confirm-message" class="confirm-message"></p>
+                <div class="modal-actions">
+                    <button id="confirm-cancel-button" class="modal-button modal-cancel-button" type="button">Cancel</button>
+                    <button id="confirm-delete-button" class="modal-button modal-delete-button" type="button">Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="transfer-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="transfer-title" hidden>
+            <div class="modal-card transfer-card">
+                <h2 id="transfer-title">Transfer Account</h2>
+                <p id="transfer-description" class="transfer-description"></p>
+                <div id="export-section" class="transfer-section" hidden>
+                    <textarea id="export-account-data" readonly rows="5" aria-label="Exported account data"></textarea>
+                    <div class="modal-actions">
+                        <button id="copy-export-button" class="modal-button modal-primary-button" type="button">Copy JSON</button>
+                        <button id="download-export-button" class="modal-button modal-primary-button" type="button">Download File</button>
+                    </div>
+                </div>
+                <div id="import-section" class="transfer-section" hidden>
+                    <label for="import-account-file">Choose account JSON file</label>
+                    <input id="import-account-file" type="file" accept=".json,application/json">
+                    <label for="import-account-data">Or paste exported JSON</label>
+                    <textarea id="import-account-data" rows="5" placeholder='{"username":"...","password":"..."}'></textarea>
+                    <div class="modal-actions">
+                        <button id="import-account-submit" class="modal-button modal-primary-button" type="button">Import Account</button>
+                    </div>
+                </div>
+                <p id="transfer-status" class="transfer-status" role="status" hidden></p>
+                <div class="modal-actions">
+                    <button id="transfer-close-button" class="modal-button modal-cancel-button" type="button">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <section id="search-window" class="search-window" aria-label="Search workouts" hidden>
+            <h2 id="search-window-title">Sort by:</h2>
+            <div id="search-window-content" class="search-window-content"></div>
+        </section>
+    </main>
+
+    <button id="back-button" class="back-button" aria-label="Go back" hidden>&larr;</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
